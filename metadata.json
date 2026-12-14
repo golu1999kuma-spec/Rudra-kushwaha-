@@ -1,0 +1,6 @@
+{
+  "name": "Rudra Kushwaha — App Hub & Developer Portfolio",
+  "description": "Play Store-style developer portfolio and direct APK hub by Rudra Kushwaha, 15-year-old Class 7 mobile-first AI developer and app/game creator from Dhanbad, Jharkhand, India.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

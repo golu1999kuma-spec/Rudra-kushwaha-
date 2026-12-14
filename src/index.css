@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #F7F8FA;
+    color: #0F172A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom subtle scrollbar for screenshot galleries */
+.gallery-scroll::-webkit-scrollbar {
+  height: 6px;
+}
+
+.gallery-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+.gallery-scroll::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+/* Hardware-accelerated subtle 3D floating accents */
+@keyframes float-3d-slow {
+  0%, 100% {
+    transform: perspective(900px) rotateX(8deg) rotateY(-10deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(4deg) rotateY(-5deg) translate3d(0, -8px, 12px);
+  }
+}
+
+@keyframes float-3d-counter {
+  0%, 100% {
+    transform: perspective(900px) rotateX(-6deg) rotateY(9deg) translate3d(0, 0, 0);
+  }
+  50% {
+    transform: perspective(900px) rotateX(-2deg) rotateY(4deg) translate3d(0, 6px, 10px);
+  }
+}
+
+.animate-float-3d {
+  animation: float-3d-slow 7s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-float-3d-counter {
+  animation: float-3d-counter 8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-3d,
+  .animate-float-3d-counter {
+    animation: none;
+  }
+}
