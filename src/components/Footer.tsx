@@ -43,6 +43,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 ['Apps', '/apps'],
                 ['Games', '/games'],
                 ['Projects', '/projects'],
+                ['YouTube', '/youtube'],
                 ['Certifications', '/certifications'],
                 ['About', '/about'],
                 ['Contact', '/contact'],

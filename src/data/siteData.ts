@@ -3,14 +3,27 @@ import {
   CertificationItem,
   DeveloperProfile,
   ProjectItem,
+  YouTubeVideoItem,
 } from '@/src/types/portfolio';
 
 /**
- * Supplied brand assets (local static files).
- * - MASKED_PORTRAIT_URL: Main logo, navbar avatar, favicon, hero avatar & About profile picture.
- * - VORK_BANNER_URL: Developer profile cover/banner ONLY (never used as logo).
- * - GOOGLE_CERT_URL: Original Google AI-Powered Performance Ads Certification.
+ * ALL PRESERVED UPLOADED ASSETS (DO NOT DELETE, OVERWRITE, OR RENAME)
+ * -------------------------------------------------------------------
+ * 1. REAL_PHOTO_1_URL & REAL_PHOTO_2_URL:
+ *    Original real photographs of Rudra Kushwaha.
+ * 2. MASKED_PORTRAIT_URL:
+ *    Main website logo, circular navbar avatar, favicon & branding identity.
+ * 3. VORK_BANNER_URL:
+ *    Developer profile cover/banner ONLY (never used as primary logo).
+ * 4. GOOGLE_CERT_URL:
+ *    Original Google AI-Powered Performance Ads Certification (unmodified).
  */
+export const REAL_PHOTO_1_URL =
+  '/assets/aistudio/file_00000000c10c8207be73761574a746cb_0b396df3.png';
+
+export const REAL_PHOTO_2_URL =
+  '/assets/aistudio/file_00000000a4f882119d0c3aa99af3bb11_9329d000.png';
+
 export const MASKED_PORTRAIT_URL =
   '/assets/aistudio/IMG_b44d4fae-2eda-46a3-91a2-eaeb96738e06_a3476729.png';
 
@@ -29,7 +42,7 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
   location: 'Dhanbad, Jharkhand, India',
   headline: 'Mobile-First AI Developer, App & Game Creator',
   shortIntro:
-    'Building focused Android apps, mobile games, and AI-driven digital experiences from Dhanbad, Jharkhand — sharing every release and devlog openly on YouTube (@vo-rk).',
+    'Building focused Android apps, mobile games, and AI-driven digital experiences from Dhanbad, Jharkhand — sharing my creator journey under VORK (@vo-rk).',
   bio:
     'I am Rudra Kushwaha, a 15-year-old Class 7 student from Dhanbad, Jharkhand, India. With an entrepreneurial mindset and a mobile-first workflow, I design and build Android apps, games, and practical tools under my creator identity VORK (@vo-rk).',
   philosophy:
@@ -41,8 +54,24 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
     'YouTube Devlogs & Tutorials',
   ],
   portraitUrl: MASKED_PORTRAIT_URL,
+  realPhotos: [
+    {
+      src: REAL_PHOTO_1_URL,
+      alt: 'Original real photograph of Rudra Kushwaha wearing a dark green t-shirt',
+      caption: 'Rudra Kushwaha',
+      subcaption: 'Original Photograph · Dhanbad, Jharkhand',
+    },
+    {
+      src: REAL_PHOTO_2_URL,
+      alt: 'Original real photograph of Rudra Kushwaha at his study desk in Dhanbad, Jharkhand',
+      caption: 'Study & Build Desk',
+      subcaption: '15 years old · Class 7 student',
+    },
+  ],
   bannerUrl: VORK_BANNER_URL,
   youtubeChannelUrl: 'https://youtube.com/@vo-rk?si=1gLDXgLGkP6t5S8E',
+  youtubeChannelDescription:
+    'Official YouTube channel of Rudra Kushwaha (@vo-rk), featuring app building walkthroughs, mobile game design previews, AI workflow clips, and creator Shorts.',
   skills: [
     {
       title: 'Apps & Mobile',
@@ -65,31 +94,45 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
 
 /**
  * Local static Apps catalog.
- * To publish a real Android app, add an entry matching `CatalogItem` below with
- * your real direct APK download URL (or local static file path) and screenshots.
- * No placeholder/fake apps, download counts, or ratings are invented.
+ * Add verified Android app releases here (zero fake apps, downloads, or ratings).
  */
 export const APPS_DATA: CatalogItem[] = [];
 
 /**
  * Local static Games catalog.
- * To publish a real Android game, add an entry matching `CatalogItem` below with
- * your real direct APK download URL (or local static file path) and screenshots.
+ * Add verified Android game releases here (zero fake games, downloads, or ratings).
  */
 export const GAMES_DATA: CatalogItem[] = [];
 
 /**
- * Real documented creator showcases & devlog releases already supplied by @vo-rk.
- * Zero invented live demo or source code URLs.
+ * Development Projects ONLY (completely separate from YouTube).
+ * Includes real projects built inside this repository and automatically combines
+ * with any entries added to APPS_DATA and GAMES_DATA in the Projects view.
  */
 export const PROJECTS_DATA: ProjectItem[] = [
+  {
+    id: 'rudra-app-hub-portfolio',
+    title: 'Rudra Kushwaha — App Hub & Developer Portfolio',
+    category: 'Web App',
+    description:
+      'This multi-tab static web application combining a developer portfolio, Play Store-style app and game discovery structure, dedicated YouTube showcase, certification viewer, and interactive Three.js 3D hero background.',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Three.js', 'Vite'],
+    imageUrl: VORK_BANNER_URL,
+    demoUrl: '#/',
+  },
+];
+
+/**
+ * Dedicated YouTube Channel Videos & Shorts (@vo-rk).
+ * Completely separate from the Projects tab.
+ */
+export const YOUTUBE_VIDEOS: YouTubeVideoItem[] = [
   {
     id: 'vork-video-1',
     title: 'App Building & Mobile AI Workflow Showcase',
     description:
       'Full video walkthrough from the @vo-rk YouTube channel documenting mobile-first app development and AI-assisted workflows.',
     type: 'video',
-    technologies: ['Mobile AI', 'App Dev', 'YouTube'],
     youtubeUrl: 'https://youtu.be/etg-TyicPB4?si=aMuMf8pGok3fvCl8',
     videoId: 'etg-TyicPB4',
   },
@@ -99,7 +142,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description:
       'Behind-the-scenes look at mobile game creation, design decisions, and testing directly on Android devices.',
     type: 'video',
-    technologies: ['Game Dev', 'Mobile Game Design', 'Android'],
     youtubeUrl: 'https://youtu.be/xei5YZRg0f0?si=OFDgCB01t23kjw94',
     videoId: 'xei5YZRg0f0',
   },
@@ -109,7 +151,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     description:
       'Creator log covering practical mobile-first tooling, UI ideas, and shipping projects independently.',
     type: 'video',
-    technologies: ['Mobile-First', 'Product Design', 'Devlog'],
     youtubeUrl: 'https://youtu.be/DEiYHKaTBRU?si=n8LAlTISrbi6ieM_',
     videoId: 'DEiYHKaTBRU',
   },
@@ -118,7 +159,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Quick Mobile Dev Clip #1',
     description: 'Short-form mobile development clip shared on the @vo-rk channel.',
     type: 'short',
-    technologies: ['YouTube Short', 'Mobile Dev'],
     youtubeUrl: 'https://youtube.com/shorts/Uc9r3yyETnw?si=myH6PZ0scjMuPbg1',
     videoId: 'Uc9r3yyETnw',
   },
@@ -127,7 +167,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Game Design Preview Short',
     description: 'Vertical preview highlighting gameplay and mobile game design work.',
     type: 'short',
-    technologies: ['YouTube Short', 'Game Dev'],
     youtubeUrl: 'https://youtube.com/shorts/GBL2YzGhBZc?si=H6_ffxqjdh3apj7k',
     videoId: 'GBL2YzGhBZc',
   },
@@ -136,7 +175,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'AI Workflow Prototype Short',
     description: 'Rapid mobile-first AI concept preview from @vo-rk.',
     type: 'short',
-    technologies: ['YouTube Short', 'AI Workflow'],
     youtubeUrl: 'https://youtube.com/shorts/xIvUM6BiUco?si=YWr4xD_cVz8DnSAU',
     videoId: 'xIvUM6BiUco',
   },
@@ -145,7 +183,6 @@ export const PROJECTS_DATA: ProjectItem[] = [
     title: 'Creator Release Update Short',
     description: 'Quick update showcasing app and game building progress.',
     type: 'short',
-    technologies: ['YouTube Short', 'Creator Log'],
     youtubeUrl: 'https://youtube.com/shorts/W6NWa1O8E_Y?si=lJM6D3pNUtjFYoyo',
     videoId: 'W6NWa1O8E_Y',
   },

@@ -14,7 +14,8 @@ import { HomePage } from '@/src/pages/HomePage';
 import { NotFoundPage } from '@/src/pages/NotFoundPage';
 import { PrivacyPage } from '@/src/pages/PrivacyPage';
 import { ProjectsPage } from '@/src/pages/ProjectsPage';
-import { CertificationItem, ProjectItem, RouteState } from '@/src/types/portfolio';
+import { YouTubePage } from '@/src/pages/YouTubePage';
+import { CertificationItem, RouteState, YouTubeVideoItem } from '@/src/types/portfolio';
 
 const PAGE_TITLES: Record<RouteState['page'], string> = {
   home: 'Rudra Kushwaha — App Hub & Developer Portfolio',
@@ -22,7 +23,8 @@ const PAGE_TITLES: Record<RouteState['page'], string> = {
   'app-detail': 'App Details — Rudra Kushwaha',
   games: 'Games — Rudra Kushwaha',
   'game-detail': 'Game Details — Rudra Kushwaha',
-  projects: 'Projects & Devlogs — Rudra Kushwaha',
+  projects: 'Projects — Rudra Kushwaha',
+  youtube: 'YouTube (@vo-rk) — Rudra Kushwaha',
   certifications: 'Certifications — Rudra Kushwaha',
   about: 'About — Rudra Kushwaha (VORK)',
   contact: 'Contact — Rudra Kushwaha',
@@ -35,7 +37,7 @@ export default function App() {
     parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '')
   );
   const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
-  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
+  const [activeVideo, setActiveVideo] = useState<YouTubeVideoItem | null>(null);
 
   useEffect(() => {
     const handleHashChange = () => {
@@ -46,7 +48,6 @@ export default function App() {
     return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Update page title and canonical URL dynamically using actual deployed origin
   useEffect(() => {
     let title = PAGE_TITLES[route.page];
     if (route.page === 'app-detail') {
@@ -79,7 +80,7 @@ export default function App() {
           <HomePage
             onNavigate={handleNavigate}
             onViewCertificate={setActiveCert}
-            onPlayProject={setActiveProject}
+            onPlayVideo={setActiveVideo}
           />
         );
       case 'apps':
@@ -109,7 +110,9 @@ export default function App() {
           />
         );
       case 'projects':
-        return <ProjectsPage onPlayProject={setActiveProject} />;
+        return <ProjectsPage onNavigate={handleNavigate} />;
+      case 'youtube':
+        return <YouTubePage onPlayVideo={setActiveVideo} />;
       case 'certifications':
         return <CertificationsPage onViewCertificate={setActiveCert} />;
       case 'about':
@@ -161,8 +164,8 @@ export default function App() {
         onClose={() => setActiveCert(null)}
       />
       <VideoModal
-        project={activeProject}
-        onClose={() => setActiveProject(null)}
+        project={activeVideo}
+        onClose={() => setActiveVideo(null)}
       />
     </div>
   );

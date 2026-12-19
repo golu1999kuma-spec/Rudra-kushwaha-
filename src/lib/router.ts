@@ -16,6 +16,7 @@ export function parseHashRoute(rawHash: string): RouteState {
     if (slug && !slug.includes('/')) return { page: 'game-detail', slug };
   }
   if (normalized === '/projects') return { page: 'projects' };
+  if (normalized === '/youtube') return { page: 'youtube' };
   if (normalized === '/certifications') return { page: 'certifications' };
   if (normalized === '/about') return { page: 'about' };
   if (normalized === '/contact') return { page: 'contact' };

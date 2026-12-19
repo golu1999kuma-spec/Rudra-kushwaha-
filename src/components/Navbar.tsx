@@ -15,6 +15,7 @@ const NAV_TABS: Array<{ id: string; label: string; path: string; matchPages: Rou
   { id: 'apps', label: 'Apps', path: '/apps', matchPages: ['apps', 'app-detail'] },
   { id: 'games', label: 'Games', path: '/games', matchPages: ['games', 'game-detail'] },
   { id: 'projects', label: 'Projects', path: '/projects', matchPages: ['projects'] },
+  { id: 'youtube', label: 'YouTube', path: '/youtube', matchPages: ['youtube'] },
   { id: 'certifications', label: 'Certifications', path: '/certifications', matchPages: ['certifications'] },
   { id: 'about', label: 'About', path: '/about', matchPages: ['about'] },
   { id: 'contact', label: 'Contact', path: '/contact', matchPages: ['contact'] },

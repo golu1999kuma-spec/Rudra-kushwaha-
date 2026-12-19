@@ -3,7 +3,7 @@ import { ExternalLink, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'motion/react';
 import { getYouTubeEmbedUrl } from '@/src/lib/youtube';
 import { sanitizeExternalUrl } from '@/src/lib/urlSafety';
-import { CertificationItem, ProjectItem } from '@/src/types/portfolio';
+import { CertificationItem, YouTubeVideoItem } from '@/src/types/portfolio';
 
 interface CertificateLightboxProps {
   certificate: CertificationItem | null;
@@ -82,7 +82,7 @@ export const CertificateLightbox: React.FC<CertificateLightboxProps> = ({
 };
 
 interface VideoModalProps {
-  project: ProjectItem | null;
+  project: YouTubeVideoItem | null;
   onClose: () => void;
 }
 

@@ -1,8 +1,5 @@
 export type CatalogType = 'app' | 'game';
 
-export type AppCategory = 'Productivity' | 'Education' | 'AI' | 'Utilities';
-export type GameCategory = 'Arcade' | 'Action' | 'Puzzle' | 'Racing';
-
 export interface CatalogItem {
   slug: string;
   type: CatalogType;
@@ -26,14 +23,22 @@ export interface CatalogItem {
 export interface ProjectItem {
   id: string;
   title: string;
+  category: 'Android App' | 'Mobile Game' | 'Web App' | 'Software';
   description: string;
-  type: 'video' | 'short';
   technologies: string[];
   imageUrl?: string;
+  demoUrl?: string;
+  downloadUrl?: string;
+  sourceCodeUrl?: string;
+}
+
+export interface YouTubeVideoItem {
+  id: string;
+  title: string;
+  description: string;
+  type: 'video' | 'short';
   youtubeUrl: string;
   videoId: string;
-  liveDemoUrl?: string;
-  sourceCodeUrl?: string;
 }
 
 export interface CertificationItem {
@@ -50,6 +55,13 @@ export interface SkillGroup {
   items: string[];
 }
 
+export interface RealPhotoAsset {
+  src: string;
+  alt: string;
+  caption: string;
+  subcaption: string;
+}
+
 export interface DeveloperProfile {
   name: string;
   brandName: string;
@@ -62,9 +74,14 @@ export interface DeveloperProfile {
   bio: string;
   philosophy: string;
   interests: string[];
+  /** Circular masked-character portrait used for logo, navbar avatar, favicon & branding */
   portraitUrl: string;
+  /** Original real photographs of Rudra Kushwaha (never replaced or deleted) */
+  realPhotos: RealPhotoAsset[];
+  /** VORK futuristic cover banner ONLY (never used as logo) */
   bannerUrl: string;
   youtubeChannelUrl: string;
+  youtubeChannelDescription: string;
   skills: SkillGroup[];
 }
 
@@ -75,6 +92,7 @@ export type RouteState =
   | { page: 'games' }
   | { page: 'game-detail'; slug: string }
   | { page: 'projects' }
+  | { page: 'youtube' }
   | { page: 'certifications' }
   | { page: 'about' }
   | { page: 'contact' }
