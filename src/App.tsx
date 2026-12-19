@@ -1,165 +1,169 @@
-import { useEffect, useMemo, useState } from 'react';
-import { AnimatePresence } from 'motion/react';
-import { AppCatalogSection } from '@/src/components/AppCatalogSection';
-import { AppDetailModal } from '@/src/components/AppDetailModal';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
 import { Footer } from '@/src/components/Footer';
-import { HeroAboutSection } from '@/src/components/HeroAboutSection';
+import { CertificateLightbox, VideoModal } from '@/src/components/MediaModals';
 import { Navbar } from '@/src/components/Navbar';
-import { YouTubeShowcaseSection } from '@/src/components/YouTubeShowcaseSection';
-import {
-  DEFAULT_DEVELOPER_PROFILE,
-  DEFAULT_YOUTUBE_ITEMS,
-} from '@/src/data/defaultContent';
-import {
-  subscribeToApps,
-  subscribeToDeveloperProfile,
-  subscribeToYouTubeItems,
-} from '@/src/lib/firebaseService';
-import { AppItem, DeveloperProfile, YouTubeItem } from '@/src/types/portfolio';
+import { APPS_DATA, GAMES_DATA } from '@/src/data/siteData';
+import { navigateTo, parseHashRoute } from '@/src/lib/router';
+import { AboutPage } from '@/src/pages/AboutPage';
+import { CatalogDetailPage } from '@/src/pages/CatalogDetailPage';
+import { CatalogPage } from '@/src/pages/CatalogPage';
+import { CertificationsPage } from '@/src/pages/CertificationsPage';
+import { ContactPage } from '@/src/pages/ContactPage';
+import { HomePage } from '@/src/pages/HomePage';
+import { NotFoundPage } from '@/src/pages/NotFoundPage';
+import { PrivacyPage } from '@/src/pages/PrivacyPage';
+import { ProjectsPage } from '@/src/pages/ProjectsPage';
+import { CertificationItem, ProjectItem, RouteState } from '@/src/types/portfolio';
+
+const PAGE_TITLES: Record<RouteState['page'], string> = {
+  home: 'Rudra Kushwaha — App Hub & Developer Portfolio',
+  apps: 'Apps — Rudra Kushwaha',
+  'app-detail': 'App Details — Rudra Kushwaha',
+  games: 'Games — Rudra Kushwaha',
+  'game-detail': 'Game Details — Rudra Kushwaha',
+  projects: 'Projects & Devlogs — Rudra Kushwaha',
+  certifications: 'Certifications — Rudra Kushwaha',
+  about: 'About — Rudra Kushwaha (VORK)',
+  contact: 'Contact — Rudra Kushwaha',
+  privacy: 'Privacy Policy — Rudra Kushwaha',
+  'not-found': 'Page Not Found — Rudra Kushwaha',
+};
 
 export default function App() {
-  const [profile, setProfile] = useState<DeveloperProfile>(DEFAULT_DEVELOPER_PROFILE);
-  const [apps, setApps] = useState<AppItem[]>([]);
-  const [loadingApps, setLoadingApps] = useState(true);
-  const [youtubeItems, setYoutubeItems] = useState<YouTubeItem[]>(DEFAULT_YOUTUBE_ITEMS);
-  const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
+  const [route, setRoute] = useState<RouteState>(() =>
+    parseHashRoute(typeof window !== 'undefined' ? window.location.hash : '')
+  );
+  const [activeCert, setActiveCert] = useState<CertificationItem | null>(null);
+  const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
-    const unsubProfile = subscribeToDeveloperProfile((nextProfile) => {
-      setProfile(nextProfile);
-    });
-
-    const unsubApps = subscribeToApps((nextApps) => {
-      setApps(nextApps);
-      setLoadingApps(false);
-    });
-
-    const unsubYouTube = subscribeToYouTubeItems((nextItems) => {
-      setYoutubeItems(nextItems);
-    });
-
-    return () => {
-      unsubProfile();
-      unsubApps();
-      unsubYouTube();
+    const handleHashChange = () => {
+      setRoute(parseHashRoute(window.location.hash));
+      window.scrollTo({ top: 0, behavior: 'auto' });
     };
+    window.addEventListener('hashchange', handleHashChange);
+    return () => window.removeEventListener('hashchange', handleHashChange);
   }, []);
 
-  // Dynamically sync live Firebase apps into Schema.org JSON-LD for search engines
+  // Update page title and canonical URL dynamically using actual deployed origin
   useEffect(() => {
-    const scriptId = 'live-apps-jsonld';
-    let scriptEl = document.getElementById(scriptId) as HTMLScriptElement | null;
-
-    if (apps.length === 0) {
-      if (scriptEl) scriptEl.remove();
-      return;
+    let title = PAGE_TITLES[route.page];
+    if (route.page === 'app-detail') {
+      const app = APPS_DATA.find((a) => a.slug === route.slug);
+      if (app) title = `${app.title} — Apps · Rudra Kushwaha`;
+    } else if (route.page === 'game-detail') {
+      const game = GAMES_DATA.find((g) => g.slug === route.slug);
+      if (game) title = `${game.title} — Games · Rudra Kushwaha`;
     }
+    document.title = title;
 
-    if (!scriptEl) {
-      scriptEl = document.createElement('script');
-      scriptEl.id = scriptId;
-      scriptEl.type = 'application/ld+json';
-      document.head.appendChild(scriptEl);
+    const canonicalHref = `${window.location.origin}${window.location.pathname}${window.location.hash || '#/'}`;
+    let canonical = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
+    if (!canonical) {
+      canonical = document.createElement('link');
+      canonical.rel = 'canonical';
+      document.head.appendChild(canonical);
     }
+    canonical.href = canonicalHref;
+  }, [route]);
 
-    const itemList = {
-      '@context': 'https://schema.org',
-      '@type': 'ItemList',
-      name: 'Rudra Kushwaha Android Apps, Games & Tools',
-      numberOfItems: apps.length,
-      itemListElement: apps.map((app, index) => ({
-        '@type': 'ListItem',
-        position: index + 1,
-        item: {
-          '@type': 'SoftwareApplication',
-          name: app.title,
-          operatingSystem: 'Android',
-          applicationCategory:
-            app.category === 'Games'
-              ? 'GameApplication'
-              : app.category === 'Tools'
-              ? 'UtilitiesApplication'
-              : 'MobileApplication',
-          softwareVersion: app.version,
-          fileSize: app.fileSize,
-          description: app.shortTagline || app.description,
-          author: {
-            '@type': 'Person',
-            name: profile.name,
-          },
-          offers: {
-            '@type': 'Offer',
-            price: '0',
-            priceCurrency: 'INR',
-          },
-          ...(app.ratingCount > 0
-            ? {
-                aggregateRating: {
-                  '@type': 'AggregateRating',
-                  ratingValue: app.ratingAvg.toFixed(1),
-                  ratingCount: app.ratingCount,
-                },
-              }
-            : {}),
-        },
-      })),
-    };
+  const handleNavigate = (path: string) => {
+    navigateTo(path);
+  };
 
-    scriptEl.textContent = JSON.stringify(itemList);
-  }, [apps, profile.name]);
-
-  const selectedApp = useMemo(
-    () => apps.find((a) => a.id === selectedAppId) ?? null,
-    [apps, selectedAppId]
-  );
-
-  const totalDownloads = useMemo(
-    () => apps.reduce((sum, item) => sum + (item.downloads || 0), 0),
-    [apps]
-  );
-
-  const handleScrollToCatalog = () => {
-    const el = document.getElementById('catalog');
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
+  const renderPage = () => {
+    switch (route.page) {
+      case 'home':
+        return (
+          <HomePage
+            onNavigate={handleNavigate}
+            onViewCertificate={setActiveCert}
+            onPlayProject={setActiveProject}
+          />
+        );
+      case 'apps':
+        return (
+          <CatalogPage type="app" items={APPS_DATA} onNavigate={handleNavigate} />
+        );
+      case 'app-detail':
+        return (
+          <CatalogDetailPage
+            type="app"
+            slug={route.slug}
+            items={APPS_DATA}
+            onNavigate={handleNavigate}
+          />
+        );
+      case 'games':
+        return (
+          <CatalogPage type="game" items={GAMES_DATA} onNavigate={handleNavigate} />
+        );
+      case 'game-detail':
+        return (
+          <CatalogDetailPage
+            type="game"
+            slug={route.slug}
+            items={GAMES_DATA}
+            onNavigate={handleNavigate}
+          />
+        );
+      case 'projects':
+        return <ProjectsPage onPlayProject={setActiveProject} />;
+      case 'certifications':
+        return <CertificationsPage onViewCertificate={setActiveCert} />;
+      case 'about':
+        return <AboutPage onNavigate={handleNavigate} />;
+      case 'contact':
+        return <ContactPage />;
+      case 'privacy':
+        return <PrivacyPage onNavigate={handleNavigate} />;
+      case 'not-found':
+      default:
+        return (
+          <NotFoundPage
+            path={route.page === 'not-found' ? route.path : '/'}
+            onNavigate={handleNavigate}
+          />
+        );
     }
   };
 
+  const routeKey =
+    route.page === 'app-detail' || route.page === 'game-detail'
+      ? `${route.page}-${route.slug}`
+      : route.page === 'not-found'
+      ? `404-${route.path}`
+      : route.page;
+
   return (
-    <div id="top" className="min-h-screen flex flex-col bg-[#F7F8FA] text-slate-900">
-      <Navbar onExploreApps={handleScrollToCatalog} />
+    <div className="min-h-screen flex flex-col bg-[#06070D] text-slate-100">
+      <Navbar route={route} onNavigate={handleNavigate} />
 
       <main className="flex-1">
-        <HeroAboutSection
-          profile={profile}
-          totalApps={apps.length}
-          totalDownloads={totalDownloads}
-          onExploreApps={handleScrollToCatalog}
-        />
-
-        <AppCatalogSection
-          apps={apps}
-          loading={loadingApps}
-          onSelectApp={(app) => setSelectedAppId(app.id)}
-        />
-
-        <YouTubeShowcaseSection
-          channelUrl={profile.youtubeChannelUrl}
-          items={youtubeItems}
-        />
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={routeKey}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {renderPage()}
+          </motion.div>
+        </AnimatePresence>
       </main>
 
-      <Footer profile={profile} />
+      <Footer onNavigate={handleNavigate} />
 
-      <AnimatePresence>
-        {selectedApp && (
-          <AppDetailModal
-            key={selectedApp.id}
-            app={selectedApp}
-            onClose={() => setSelectedAppId(null)}
-          />
-        )}
-      </AnimatePresence>
+      <CertificateLightbox
+        certificate={activeCert}
+        onClose={() => setActiveCert(null)}
+      />
+      <VideoModal
+        project={activeProject}
+        onClose={() => setActiveProject(null)}
+      />
     </div>
   );
 }

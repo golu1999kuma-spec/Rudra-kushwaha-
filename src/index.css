@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
   --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
@@ -6,14 +7,30 @@
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
+:root {
+  color-scheme: dark;
+  --bg-obsidian: #06070d;
+  --bg-midnight: #0c101c;
+  --bg-surface: #11172a;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #38bdf8;
+  --accent-purple: #8b5cf6;
+}
+
 @layer base {
+  html,
   body {
     font-family: var(--font-sans);
-    background-color: #F7F8FA;
-    color: #0F172A;
+    background-color: var(--bg-obsidian);
+    color: #f1f5f9;
+    overflow-x: hidden;
   }
 
-  h1, h2, h3, h4, .font-display {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
     font-family: var(--font-display);
   }
 }
@@ -22,60 +39,66 @@
   font-variant-numeric: tabular-nums;
 }
 
-/* Custom subtle scrollbar for screenshot galleries */
+/* Subtle architectural grid overlay for deep midnight sections */
+.bg-tech-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.045) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Refined dark surface card (no heavy blur or thick accent borders) */
+.studio-card {
+  background: linear-gradient(160deg, rgba(17, 23, 42, 0.92), rgba(10, 14, 26, 0.96));
+  border: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.studio-card-hover {
+  transition: border-color 200ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 220ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.studio-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.42);
+  box-shadow: 0 18px 40px -18px rgba(59, 130, 246, 0.25),
+    0 8px 24px -16px rgba(139, 92, 246, 0.25);
+}
+
+/* Subtle scrollbars */
 .gallery-scroll::-webkit-scrollbar {
   height: 6px;
 }
 
 .gallery-scroll::-webkit-scrollbar-track {
-  background: transparent;
+  background: rgba(15, 23, 42, 0.4);
 }
 
 .gallery-scroll::-webkit-scrollbar-thumb {
-  background: #CBD5E1;
+  background: rgba(100, 116, 139, 0.5);
   border-radius: 9999px;
 }
 
 .gallery-scroll::-webkit-scrollbar-thumb:hover {
-  background: #94A3B8;
+  background: rgba(59, 130, 246, 0.7);
 }
 
-/* Hardware-accelerated subtle 3D floating accents */
-@keyframes float-3d-slow {
-  0%, 100% {
-    transform: perspective(900px) rotateX(8deg) rotateY(-10deg) translate3d(0, 0, 0);
+/* CSS fallback geometric ring when WebGL is unavailable */
+@keyframes css-orbit-fallback {
+  0% {
+    transform: rotate(0deg);
   }
-  50% {
-    transform: perspective(900px) rotateX(4deg) rotateY(-5deg) translate3d(0, -8px, 12px);
-  }
-}
-
-@keyframes float-3d-counter {
-  0%, 100% {
-    transform: perspective(900px) rotateX(-6deg) rotateY(9deg) translate3d(0, 0, 0);
-  }
-  50% {
-    transform: perspective(900px) rotateX(-2deg) rotateY(4deg) translate3d(0, 6px, 10px);
+  100% {
+    transform: rotate(360deg);
   }
 }
 
-.animate-float-3d {
-  animation: float-3d-slow 7s ease-in-out infinite;
-  will-change: transform;
-}
-
-.animate-float-3d-counter {
-  animation: float-3d-counter 8s ease-in-out infinite;
-  will-change: transform;
-}
-
-.preserve-3d {
-  transform-style: preserve-3d;
+.fallback-orbit {
+  animation: css-orbit-fallback 24s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-float-3d,
-  .animate-float-3d-counter {
+  .fallback-orbit {
     animation: none;
   }
 }

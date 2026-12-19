@@ -1,54 +1,82 @@
-export type AppCategory = 'Games' | 'Apps' | 'Tools';
+export type CatalogType = 'app' | 'game';
 
-export interface AppReview {
-  id: string;
-  authorName: string;
-  rating: number;
-  comment: string;
-  createdAt: number;
-}
+export type AppCategory = 'Productivity' | 'Education' | 'AI' | 'Utilities';
+export type GameCategory = 'Arcade' | 'Action' | 'Puzzle' | 'Racing';
 
-export interface AppItem {
-  id: string;
+export interface CatalogItem {
+  slug: string;
+  type: CatalogType;
   title: string;
-  shortTagline: string;
-  category: AppCategory;
+  tagline: string;
+  category: string;
   version: string;
   fileSize: string;
+  releaseDate: string;
   description: string;
   whatsNew?: string;
-  logoUrl: string;
+  iconUrl: string;
   screenshots: string[];
-  apkUrl: string;
+  downloadUrl: string;
   youtubeUrl?: string;
-  downloads: number;
-  ratingAvg: number;
-  ratingCount: number;
-  ratingSum: number;
-  createdAt: number;
-  updatedAt: number;
+  technologies?: string[];
+  featured?: boolean;
   accentColor?: string;
-  sourceBackend?: 'firestore' | 'rtdb';
 }
 
-export interface YouTubeItem {
+export interface ProjectItem {
   id: string;
   title: string;
-  url: string;
-  videoId: string;
+  description: string;
   type: 'video' | 'short';
-  order: number;
+  technologies: string[];
+  imageUrl?: string;
+  youtubeUrl: string;
+  videoId: string;
+  liveDemoUrl?: string;
+  sourceCodeUrl?: string;
+}
+
+export interface CertificationItem {
+  id: string;
+  title: string;
+  issuer: string;
+  recipient: string;
+  imageUrl: string;
+  description: string;
+}
+
+export interface SkillGroup {
+  title: string;
+  items: string[];
 }
 
 export interface DeveloperProfile {
   name: string;
+  brandName: string;
+  handle: string;
   age: number;
   schoolClass: string;
   location: string;
   headline: string;
+  shortIntro: string;
   bio: string;
-  entrepreneurialNote: string;
-  photo1Url: string;
-  photo2Url: string;
+  philosophy: string;
+  interests: string[];
+  portraitUrl: string;
+  bannerUrl: string;
   youtubeChannelUrl: string;
+  skills: SkillGroup[];
 }
+
+export type RouteState =
+  | { page: 'home' }
+  | { page: 'apps' }
+  | { page: 'app-detail'; slug: string }
+  | { page: 'games' }
+  | { page: 'game-detail'; slug: string }
+  | { page: 'projects' }
+  | { page: 'certifications' }
+  | { page: 'about' }
+  | { page: 'contact' }
+  | { page: 'privacy' }
+  | { page: 'not-found'; path: string };

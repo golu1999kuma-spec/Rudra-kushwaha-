@@ -1,37 +1,58 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="dark scroll-smooth">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Rudra Kushwaha — App Hub &amp; Mobile-First AI Developer</title>
+    <title>Rudra Kushwaha — App Hub &amp; Developer Portfolio</title>
     <meta
       name="description"
-      content="Explore Android apps, games, and tools by Rudra Kushwaha, a 15-year-old Class 7 mobile-first AI developer from Dhanbad, Jharkhand. Direct APK downloads with no login."
+      content="Explore apps, games, YouTube devlogs, and the Google AI-Powered Performance Ads Certification from Rudra Kushwaha (VORK / @vo-rk), a mobile-first AI developer from Dhanbad, Jharkhand."
     />
     <meta
       name="keywords"
-      content="Rudra Kushwaha, Dhanbad developer, Jharkhand app creator, mobile-first AI developer, Android APK hub, indie games, Class 7 developer, vo-rk"
+      content="Rudra Kushwaha, VORK, vo-rk, mobile-first AI developer, Android apps, mobile game design, Dhanbad, Jharkhand, developer portfolio"
     />
     <meta name="author" content="Rudra Kushwaha" />
+    <meta name="theme-color" content="#06070D" />
+
+    <!-- Favicon & App Icons using the exact masked-character portrait -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="/assets/aistudio/IMG_b44d4fae-2eda-46a3-91a2-eaeb96738e06_a3476729.png"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/assets/aistudio/IMG_b44d4fae-2eda-46a3-91a2-eaeb96738e06_a3476729.png"
+    />
+    <link rel="manifest" href="/manifest.json" />
 
     <!-- OpenGraph Social Card -->
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Rudra Kushwaha App Hub" />
-    <meta property="og:title" content="Rudra Kushwaha — App Hub &amp; Mobile-First AI Developer" />
+    <meta property="og:site_name" content="Rudra Kushwaha — App Hub & Developer Portfolio" />
+    <meta property="og:title" content="Rudra Kushwaha — App Hub & Developer Portfolio" />
     <meta
       property="og:description"
-      content="Browse, rate, comment, and download Android apps and games directly from Rudra Kushwaha in Dhanbad, Jharkhand. Zero login required."
+      content="Mobile-first AI developer, app & game creator, and YouTube creator (@vo-rk) from Dhanbad, Jharkhand, India."
+    />
+    <meta
+      property="og:image"
+      content="/assets/aistudio/IMG_8b1bcc00-894b-44aa-abb5-05700afb2851_7d017b77.png"
     />
 
     <!-- Twitter / X Card -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Rudra Kushwaha — App Hub &amp; Mobile-First AI Developer" />
+    <meta name="twitter:title" content="Rudra Kushwaha — App Hub & Developer Portfolio" />
     <meta
       name="twitter:description"
-      content="Android apps, games, tools, and coding videos by 15-year-old developer Rudra Kushwaha from Dhanbad, Jharkhand."
+      content="Discover apps, games, devlogs, and certifications by Rudra Kushwaha (VORK / @vo-rk)."
+    />
+    <meta
+      name="twitter:image"
+      content="/assets/aistudio/IMG_8b1bcc00-894b-44aa-abb5-05700afb2851_7d017b77.png"
     />
 
-    <!-- Fonts: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Tabular Metrics) -->
+    <!-- Typography: Plus Jakarta Sans (Display), DM Sans (Body), JetBrains Mono (Tabular Tech Data) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -39,7 +60,7 @@
       rel="stylesheet"
     />
 
-    <!-- Schema.org Structured Data: Person + App Hub CollectionPage (live SoftwareApplication ItemList injected dynamically from Firebase) -->
+    <!-- Schema.org Structured Data (grounded facts only) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -48,33 +69,35 @@
             "@type": "Person",
             "@id": "#rudra-kushwaha",
             "name": "Rudra Kushwaha",
-            "description": "15-year-old Class 7 student, mobile-first AI developer, Android app and game creator, and YouTube creator with an entrepreneurial mindset from Dhanbad, Jharkhand, India.",
+            "alternateName": "VORK",
+            "description": "15-year-old Class 7 student, mobile-first AI developer, app and game creator, and YouTube creator (@vo-rk) from Dhanbad, Jharkhand, India.",
             "homeLocation": {
               "@type": "Place",
-              "name": "Dhanbad, Jharkhand, India",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Dhanbad",
-                "addressRegion": "Jharkhand",
-                "addressCountry": "IN"
+              "name": "Dhanbad, Jharkhand, India"
+            },
+            "hasCredential": {
+              "@type": "EducationalOccupationalCredential",
+              "name": "AI-Powered Performance Ads Certification",
+              "recognizedBy": {
+                "@type": "Organization",
+                "name": "Google"
               }
             },
-            "jobTitle": "Mobile-First AI Developer & App Creator",
             "sameAs": [
               "https://youtube.com/@vo-rk?si=1gLDXgLGkP6t5S8E"
             ]
           },
           {
-            "@type": "CollectionPage",
-            "name": "Rudra Kushwaha App Hub & Developer Portfolio",
-            "description": "Official Play Store-style catalog of Android apps, games, and tools developed by Rudra Kushwaha with direct GitHub Release APK downloads.",
-            "author": { "@id": "#rudra-kushwaha" }
+            "@type": "WebSite",
+            "name": "Rudra Kushwaha — App Hub & Developer Portfolio",
+            "author": { "@id": "#rudra-kushwaha" },
+            "inLanguage": "en"
           }
         ]
       }
     </script>
   </head>
-  <body class="bg-[#F7F8FA] text-slate-900 antialiased selection:bg-[#01875F]/15 selection:text-[#01875F]">
+  <body class="bg-[#06070D] text-slate-100 antialiased selection:bg-blue-500/30 selection:text-blue-100">
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

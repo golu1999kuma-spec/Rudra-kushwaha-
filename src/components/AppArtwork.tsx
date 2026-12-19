@@ -1,49 +1,44 @@
 import React, { useState } from 'react';
-import { Code2, Cpu, Gamepad2, ImageOff, Smartphone } from 'lucide-react';
-import { AppCategory } from '@/src/types/portfolio';
+import { Code2, Gamepad2, ImageOff, Smartphone } from 'lucide-react';
+import { sanitizeExternalUrl } from '@/src/lib/urlSafety';
+import { CatalogType } from '@/src/types/portfolio';
 
 interface AppLogoProps {
   title: string;
-  category: AppCategory;
-  logoUrl?: string;
+  type: CatalogType;
+  iconUrl?: string;
   accentColor?: string;
   size?: 'sm' | 'md' | 'lg';
 }
 
-const CATEGORY_COLORS: Record<AppCategory, string> = {
-  Apps: '#01875F',
-  Games: '#1D4ED8',
-  Tools: '#0F766E',
-};
-
 export const AppLogo: React.FC<AppLogoProps> = ({
   title,
-  category,
-  logoUrl,
+  type,
+  iconUrl,
   accentColor,
   size = 'md',
 }) => {
   const [imgError, setImgError] = useState(false);
-  const bgColor = accentColor || CATEGORY_COLORS[category] || '#01875F';
+  const safeSrc = sanitizeExternalUrl(iconUrl);
 
-  const sizeClasses =
+  const sizeClass =
     size === 'sm'
       ? 'w-12 h-12 rounded-xl'
       : size === 'lg'
       ? 'w-20 h-20 sm:w-24 sm:h-24 rounded-2xl'
-      : 'w-16 h-16 rounded-2xl';
+      : 'w-14 h-14 rounded-xl';
 
-  const iconClasses =
-    size === 'sm' ? 'w-6 h-6' : size === 'lg' ? 'w-10 h-10' : 'w-8 h-8';
+  const iconClass = size === 'sm' ? 'w-5 h-5' : size === 'lg' ? 'w-10 h-10' : 'w-7 h-7';
 
-  if (logoUrl && !imgError) {
+  if (safeSrc && !imgError) {
     return (
       <div
-        className={`${sizeClasses} shrink-0 overflow-hidden bg-slate-100 border border-slate-200/80 shadow-xs`}
+        className={`${sizeClass} shrink-0 overflow-hidden bg-slate-900 border border-white/10`}
       >
         <img
-          src={logoUrl}
-          alt={`${title} app icon`}
+          src={safeSrc}
+          alt={`${title} icon`}
+          loading="lazy"
           referrerPolicy="no-referrer"
           onError={() => setImgError(true)}
           className="w-full h-full object-cover"
@@ -52,22 +47,16 @@ export const AppLogo: React.FC<AppLogoProps> = ({
     );
   }
 
-  const Icon =
-    category === 'Games'
-      ? Gamepad2
-      : category === 'Tools'
-      ? Code2
-      : title.toLowerCase().includes('ai')
-      ? Cpu
-      : Smartphone;
+  const Icon = type === 'game' ? Gamepad2 : title.toLowerCase().includes('tool') ? Code2 : Smartphone;
+  const fallbackBg = accentColor || (type === 'game' ? '#4C1D95' : '#1D4ED8');
 
   return (
     <div
-      style={{ backgroundColor: bgColor }}
-      className={`${sizeClasses} shrink-0 flex items-center justify-center text-white shadow-sm select-none`}
+      style={{ background: `linear-gradient(135deg, ${fallbackBg}, #0F172A)` }}
+      className={`${sizeClass} shrink-0 flex items-center justify-center text-white border border-white/15`}
       aria-hidden="true"
     >
-      <Icon className={iconClasses} strokeWidth={1.9} />
+      <Icon className={iconClass} strokeWidth={1.8} />
     </div>
   );
 };
@@ -84,12 +73,13 @@ export const ScreenshotImageCard: React.FC<ScreenshotCardProps> = ({
   onClick,
 }) => {
   const [error, setError] = useState(false);
+  const safeSrc = sanitizeExternalUrl(url);
 
-  if (error) {
+  if (!safeSrc || error) {
     return (
-      <div className="shrink-0 w-44 sm:w-52 aspect-[9/16] rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center p-4 text-center text-xs text-slate-500 gap-2">
-        <ImageOff className="w-5 h-5 text-slate-400" />
-        <span>Screenshot unavailable</span>
+      <div className="shrink-0 w-44 sm:w-52 aspect-[9/16] rounded-xl bg-slate-900 border border-white/10 flex flex-col items-center justify-center p-4 text-center text-xs text-slate-400 gap-2">
+        <ImageOff className="w-5 h-5 text-slate-500" />
+        <span>Preview unavailable</span>
       </div>
     );
   }
@@ -98,11 +88,12 @@ export const ScreenshotImageCard: React.FC<ScreenshotCardProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className="shrink-0 w-44 sm:w-52 aspect-[9/16] rounded-xl overflow-hidden bg-slate-100 border border-slate-200 hover:border-slate-300 transition-transform duration-200 hover:scale-[1.02] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#01875F]"
+      className="shrink-0 w-44 sm:w-52 aspect-[9/16] rounded-xl overflow-hidden bg-slate-900 border border-white/10 hover:border-blue-500/50 transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500"
     >
       <img
-        src={url}
+        src={safeSrc}
         alt={alt}
+        loading="lazy"
         referrerPolicy="no-referrer"
         onError={() => setError(true)}
         className="w-full h-full object-cover"

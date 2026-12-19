@@ -1,0 +1,23 @@
+{
+  "name": "Rudra Kushwaha — App Hub & Developer Portfolio",
+  "short_name": "Rudra VORK",
+  "description": "Static developer portfolio, app & game discovery hub, projects, and Google certification showcase for Rudra Kushwaha (@vo-rk).",
+  "start_url": "/#/",
+  "display": "standalone",
+  "background_color": "#06070D",
+  "theme_color": "#06070D",
+  "icons": [
+    {
+      "src": "/assets/aistudio/IMG_b44d4fae-2eda-46a3-91a2-eaeb96738e06_a3476729.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/aistudio/IMG_b44d4fae-2eda-46a3-91a2-eaeb96738e06_a3476729.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
