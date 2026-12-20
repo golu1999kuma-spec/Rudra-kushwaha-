@@ -83,13 +83,25 @@ export const ContactPage: React.FC = () => {
 
           <div className="studio-card rounded-2xl p-6 flex flex-col justify-between">
             <div>
-              <p className="text-sm font-medium text-purple-400">Location</p>
+              <p className="text-sm font-medium text-purple-400">Location &amp; Google Profile</p>
               <p className="mt-2 font-display text-lg font-semibold text-white">
                 {DEVELOPER_PROFILE.location}
               </p>
               <p className="mt-2 text-sm text-slate-400 leading-relaxed">
                 Independent student developer building mobile-first apps, games, and web portfolios under {DEVELOPER_PROFILE.brandName}.
               </p>
+            </div>
+
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={DEVELOPER_PROFILE.googleBusinessProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="min-h-[44px] inline-flex items-center gap-2 px-5 py-2.5 text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 rounded-xl transition-colors"
+              >
+                <span>Google Business Profile (Rudra kushwaha)</span>
+                <ExternalLink className="w-4 h-4 shrink-0" />
+              </a>
             </div>
           </div>
         </div>

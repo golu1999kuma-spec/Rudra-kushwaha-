@@ -66,15 +66,26 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <p className="mt-3 text-sm text-slate-400 leading-relaxed">
               Follow app devlogs, game previews, and Shorts on YouTube.
             </p>
-            <a
-              href={DEVELOPER_PROFILE.youtubeChannelUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
-            >
-              <span>YouTube ({DEVELOPER_PROFILE.handle})</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
+            <div className="mt-4 flex flex-col items-start gap-2.5">
+              <a
+                href={DEVELOPER_PROFILE.youtubeChannelUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                <span>YouTube ({DEVELOPER_PROFILE.handle})</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+              <a
+                href={DEVELOPER_PROFILE.googleBusinessProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                <span>Google Business Profile (Rudra kushwaha)</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            </div>
           </div>
         </div>
 

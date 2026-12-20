@@ -72,6 +72,7 @@ export const DEVELOPER_PROFILE: DeveloperProfile = {
   youtubeChannelUrl: 'https://youtube.com/@vo-rk?si=1gLDXgLGkP6t5S8E',
   youtubeChannelDescription:
     'Official YouTube channel of Rudra Kushwaha (@vo-rk), featuring app building walkthroughs, mobile game design previews, AI workflow clips, and creator Shorts.',
+  googleBusinessProfileUrl: 'https://share.google/Ogz3jBW3RUkTWwotf',
   skills: [
     {
       title: 'Apps & Mobile',

@@ -82,6 +82,7 @@ export interface DeveloperProfile {
   bannerUrl: string;
   youtubeChannelUrl: string;
   youtubeChannelDescription: string;
+  googleBusinessProfileUrl: string;
   skills: SkillGroup[];
 }
 
